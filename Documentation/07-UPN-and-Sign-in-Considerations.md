@@ -10,25 +10,35 @@ The Microsoft Entra Connect Sync sign-in configuration page showed:
 
 Screenshot: [UPN suffix check](../Screenshots/Entra-Connect/02-upn-suffix-check.jpg).
 
-The wizard warning states that users will not be able to sign in to Microsoft Entra ID with on-premises credentials if the UPN suffix does not match a verified domain.
+The wizard warning states that users cannot sign in to Microsoft Entra ID with their on-premises sign-in name when the UPN suffix does not match a verified domain.
 
-## Why this matters
+## What happens to a non-routable UPN
 
-A UPN is the user sign-in name in the form `user@domain`. For a consistent hybrid sign-in experience, the user-facing UPN suffix should normally be a routable domain that is verified in the Microsoft Entra tenant.
+An internal AD DS suffix such as `.local` cannot be verified as a public Microsoft 365 domain. Microsoft documents that a UPN containing a non-routable suffix such as `.local` is synchronized to the tenant's default `.onmicrosoft.com` domain. For example, a source UPN such as `user@alptech.local` can be represented in Microsoft Entra ID with the tenant's `.onmicrosoft.com` suffix.
 
-An internal AD DS namespace such as `.local` is not a public domain that can be verified in Microsoft Entra ID. Continuing past the wizard warning does not make the suffix verified and does not resolve a sign-in-name mismatch.
+This means the cloud sign-in name can differ from the original on-premises UPN. It is not accurate to conclude that the user can never sign in: with Password Hash Synchronization, the password can still be used with the resulting cloud sign-in name. The exact sign-in identifier used in this lab has not yet been recorded.
 
 ## Recommended lab follow-up
 
-1. Use a domain that you own and can verify in the Microsoft Entra tenant.
-2. Add the verified custom domain to the on-premises AD forest as an alternate UPN suffix.
-3. Update test users' UPNs to the verified suffix.
+For a cleaner hybrid identity experience:
+
+1. Use a public domain that you own and can verify in the Microsoft Entra tenant.
+2. Add that domain as an alternate UPN suffix in Active Directory Domains and Trusts.
+3. Update lab users' UPNs to use the verified suffix.
 4. Run synchronization.
-5. Verify the synchronized UPN in Microsoft Entra ID.
+5. Verify the synchronized UPN value in Microsoft Entra ID.
 6. Perform a controlled sign-in test with a non-privileged test account.
 
-Do not use a domain you do not own or cannot verify. Do not publish real user UPNs in screenshots.
+Microsoft's guidance for a non-routable domain describes adding a verified UPN suffix and updating the user accounts. Do not use a domain you do not own or cannot verify.
 
-## Important distinction
+## PHS and UPN are separate settings
 
-The lab operator confirmed that Password Hash Synchronization was enabled and that users could sign in with their AD password. That confirmation is recorded separately from the UPN warning visible in the wizard. A successful PHS test does not make the `.local` suffix a verified cloud domain; the exact sign-in name used in the test should be documented in a future sanitized test record.
+Password Hash Synchronization determines how password hash data is synchronized for cloud authentication. The UPN suffix determines the user's sign-in name. Enabling PHS does not verify a domain or preserve an unverified `.local` UPN as the cloud sign-in name.
+
+The lab operator confirmed that PHS was enabled and that users could sign in using their AD password. A future test record should identify the sanitized cloud sign-in suffix used (for example, the verified custom domain or the tenant's `.onmicrosoft.com` suffix).
+
+## Microsoft references
+
+- [Prepare a non-routable domain for directory synchronization](https://learn.microsoft.com/en-us/microsoft-365/identity/prepare-a-non-routable-domain-for-directory-synchronization)
+- [Microsoft Entra Connect user sign-in options](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/plan-connect-user-signin)
+- [Microsoft Entra Connect: UserPrincipalName population](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/plan-connect-userprincipalname)
