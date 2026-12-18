@@ -10,7 +10,7 @@ Active Directory Domain Services is the on-premises directory source in this hyb
 - The submitted screenshot showed a domain-qualified administrative account. Account name and password have been redacted in the repository copy.
 - The AD DS domain identifier shown in the wizard was `ALPTECH.LOCAL`.
 
-Screenshot: [Connect to AD DS](../Screenshots/Entra-Connect/01-connect-to-ad-ds.webp).
+Screenshot: [Connect to AD DS](../Screenshots/Entra-Connect/01-connect-to-ad-ds.jpg).
 
 The screenshot documents the credential-entry step. It does not expose or document the password and must never be used to infer or publish a password.
 
