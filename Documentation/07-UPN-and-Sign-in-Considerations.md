@@ -8,7 +8,7 @@ The Microsoft Entra Connect Sync sign-in configuration page showed:
 - Microsoft Entra ID domain: **Not Added**
 - The option **Continue without matching all UPN suffixes to verified domains** was selected.
 
-Screenshot: [UPN suffix check](../Screenshots/Entra-Connect/02-upn-suffix-check.webp).
+Screenshot: [UPN suffix check](../Screenshots/Entra-Connect/02-upn-suffix-check.jpg).
 
 The wizard warning states that users will not be able to sign in to Microsoft Entra ID with on-premises credentials if the UPN suffix does not match a verified domain.
 
