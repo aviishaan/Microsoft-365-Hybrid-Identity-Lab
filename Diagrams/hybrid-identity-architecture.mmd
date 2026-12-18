@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph OnPrem["On-premises environment"]
+        AD["Active Directory Domain Services<br/>ALPTECH.LOCAL"]
+        Connect["Microsoft Entra Connect Sync"]
+        AD -->|"Directory objects and attributes"| Connect
+    end
+
+    subgraph Cloud["Microsoft cloud"]
+        Entra["Microsoft Entra ID"]
+        Identities["Synchronized identities"]
+        Entra --> Identities
+    end
+
+    Connect -->|"Directory synchronization"| Entra
+    Connect -->|"Password Hash Synchronization"| Entra
