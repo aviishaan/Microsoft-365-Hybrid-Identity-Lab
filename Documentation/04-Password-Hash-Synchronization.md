@@ -4,7 +4,7 @@
 
 The Microsoft Entra Connect Sync **Ready to configure** screen explicitly lists **Enable password hash synchronization**. The operator also confirmed that PHS was enabled and that users could sign in using their on-premises Active Directory password.
 
-Screenshot: [Ready to configure](../Screenshots/Entra-Connect/03-ready-to-configure.webp).
+Screenshot: [Ready to configure](../Screenshots/Entra-Connect/03-ready-to-configure.jpg).
 
 ## What this demonstrates
 
