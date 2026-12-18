@@ -50,7 +50,7 @@ This is a logical overview, not a network topology. Hostnames, IP addresses, pro
 
 - `Documentation/` — architecture, configuration, synchronization, validation, and troubleshooting notes.
 - `Diagrams/` — editable architecture diagram source.
-- `Screenshots/` — redacted screenshots from the lab.
+- `Screenshots/` — redacted screenshots from the lab; see the [screenshot index](Screenshots/README.md).
 
 ## Implementation summary
 
