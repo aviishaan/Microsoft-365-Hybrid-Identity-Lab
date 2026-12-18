@@ -18,7 +18,7 @@ Result
 Success
 ```
 
-Screenshot: [Delta sync success](../Screenshots/PowerShell/07-delta-sync-success.webp).
+Screenshot: [Delta sync success](../Screenshots/PowerShell/07-delta-sync-success.jpg).
 
 ## Command purpose
 
