@@ -24,7 +24,7 @@ Screenshot: [Delta sync success](../Screenshots/PowerShell/07-delta-sync-success
 
 - `Import-Module ADSync` loads the ADSync PowerShell module.
 - `Get-ADSyncConnectorRunStatus` retrieves connector run status information.
-- `Start-ADSyncSyncCycle -PolicyType Delta` requests a delta synchronization cycle.
+- `Start-ADSyncSyncCycle -PolicyType Delta` triggers a delta synchronization cycle.
 
 A successful command response indicates that the synchronization cycle request was accepted. By itself, it does not prove that every intended object and attribute was synchronized without errors.
 
@@ -62,3 +62,8 @@ Then review connector operations in Synchronization Service Manager and confirm 
 - Scheduler settings
 - Attribute-level validation
 - A controlled create/update/disable lifecycle test
+
+## Microsoft references
+
+- [Microsoft Entra Connect Sync: Scheduler](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler)
+- [Microsoft Entra Connect: ADSync PowerShell reference](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-adsync)
