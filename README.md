@@ -50,6 +50,7 @@ This is a logical overview, not a network topology. Hostnames, IP addresses, pro
 
 - `Documentation/` — architecture, configuration, synchronization, validation, and troubleshooting notes.
 - `Diagrams/` — editable architecture diagram source.
+- `Scripts/` — read-only PowerShell health check.
 - `Screenshots/` — redacted screenshots from the lab; see the [screenshot index](Screenshots/README.md).
 
 ## Implementation summary
@@ -61,7 +62,7 @@ This is a logical overview, not a network topology. Hostnames, IP addresses, pro
 5. The operator confirmed that PHS was enabled and that users could sign in using their AD password.
 6. A Delta synchronization command returned `Success`.
 
-See the [documentation index](Documentation/README.md) for details.
+See the [documentation index](Documentation/README.md) for implementation details, test plans, operational procedures, and troubleshooting.
 
 ## Security and privacy
 

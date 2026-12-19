@@ -1,6 +1,6 @@
 # Documentation Index
 
-This directory contains the written implementation record for the Microsoft 365 Hybrid Identity Lab.
+This directory contains the written implementation record and operational guidance for the Microsoft 365 Hybrid Identity Lab.
 
 | Document | Scope |
 |---|---|
@@ -11,5 +11,8 @@ This directory contains the written implementation record for the Microsoft 365 
 | [05 — User and Group Management](05-User-and-Group-Management.md) | Entra ID user and group observations |
 | [06 — Synchronization and Validation](06-Synchronization-and-Validation.md) | PowerShell commands and validation limits |
 | [07 — UPN and Sign-in Considerations](07-UPN-and-Sign-in-Considerations.md) | The `.local` UPN suffix warning and follow-up |
+| [08 — Test Plan and Results](08-Test-Plan-and-Results.md) | Repeatable tests and evidence status |
+| [09 — Operational Runbook](09-Operational-Runbook.md) | Routine checks and controlled manual sync |
+| [10 — Troubleshooting Runbook](10-Troubleshooting-Runbook.md) | Diagnostic workflow for common sync issues |
 
-All screenshots referenced by these documents are stored under [Screenshots](../Screenshots/).
+PowerShell utilities are maintained under [Scripts](../Scripts/).
