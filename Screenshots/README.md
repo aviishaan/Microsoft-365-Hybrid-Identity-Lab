@@ -1,6 +1,6 @@
 # Screenshot Evidence
 
-The seven redacted screenshots provided with this project are indexed below. The files are supplied in the companion `Microsoft-365-Hybrid-Identity-Lab-Screenshots.zip` bundle. Extract the archive at the repository root so the paths below are preserved.
+The seven redacted screenshots are stored directly in this repository under the folders listed below. All seven files have been uploaded and their paths have been checked against the documentation links.
 
 | File | Evidence represented |
 |---|---|
@@ -12,4 +12,4 @@ The seven redacted screenshots provided with this project are indexed below. The
 | `Entra-ID/06-groups-overview.jpg` | 18-group result count and group type column |
 | `PowerShell/07-delta-sync-success.jpg` | ADSync module commands and Delta cycle result |
 
-Personal account labels, email/UPN values, and object identifiers have been redacted from the bundle. Review the images again before any further public distribution.
+Personal account labels, email/UPN values, and object identifiers have been redacted from these published copies. The AD DS lab domain name is retained for technical context. Review screenshots again before any further public distribution.
