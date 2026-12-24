@@ -2,44 +2,75 @@
 
 ## Purpose
 
-This document defines repeatable tests for the hybrid identity lab. It separates evidence already captured from tests that still need to be executed in a live lab.
+This document records tests executed in the hybrid identity lab. It distinguishes screenshots, operator confirmations, and still-missing validation evidence.
 
-A test must not be marked **Passed** merely because a synchronization command was accepted. Confirm the result at the destination and record the evidence.
+A successful command response alone does not establish that every connector stage and every object export completed successfully.
 
 ## Test status definitions
 
-- **Passed** — the test was executed and the expected outcome was verified.
-- **Failed** — the observed outcome did not match the expected outcome.
-- **Pending** — the test has not yet been executed or its evidence has not yet been captured.
-- **Operator-confirmed** — the lab operator reported the outcome, but a supporting test record or screenshot is not included yet.
+- **Passed** — the expected outcome is directly evidenced.
+- **Partially validated** — part of the workflow is evidenced, but one or more important checks remain.
+- **Mixed result** — some synchronization stages succeeded while another stage reported errors.
+- **Pending** — the test has not yet been completed or the destination-side result is missing.
+- **Failed** — the observed outcome did not match the expected result.
 
-## Test cases
+## Executed test results
 
-| ID | Scenario | Procedure (summary) | Expected result | Current status |
-|---|---|---|---|---|
-| T01 | New AD user provisioning | Create a non-privileged test user in a synchronized OU; run a Delta cycle; inspect Entra ID | A matching cloud identity appears with on-premises sync indicated | Pending |
-| T02 | User attribute update | Change a harmless test attribute in AD DS; synchronize; inspect the cloud identity | The selected attribute reflects the source change | Pending |
-| T03 | Group provisioning | Create a test security group in a synchronized OU; synchronize; inspect Entra ID | The group appears in Entra ID with the expected source | Pending |
-| T04 | Group membership update | Add a test user to the test group; synchronize; inspect membership | The membership change is reflected in the cloud | Pending |
-| T05 | Password Hash Synchronization | Change a test user's AD password; allow PHS to process; sign in using the correct cloud sign-in name | The new AD password works for the cloud account | Operator-confirmed for the lab generally; a repeatable test record is pending |
-| T06 | Manual Delta cycle | Run `Start-ADSyncSyncCycle -PolicyType Delta` and inspect subsequent connector operations | The request is accepted and the expected import, sync, and export operations complete | Command returned `Success` in the captured screenshot; end-to-end run-history evidence is pending |
-| T07 | UPN suffix handling | Inspect a test user's source UPN and resulting Entra ID UPN when the source suffix is non-routable | The resulting cloud sign-in name is understood and documented | Warning observed for `alptech.local`; exact test user's cloud UPN is pending |
-| T08 | Synchronization scope | Place a test object inside and outside the configured synchronization scope; compare results | Only objects within the configured scope are synchronized | Pending; the selected OU/scope has not yet been documented |
+| ID | Scenario | Observed result | Status |
+|---|---|---|---|
+| T01 | New AD user provisioning | An AD DS user creation summary was captured; a later Microsoft 365 user list showed a corresponding user entry with a tenant `.onmicrosoft.com` sign-in suffix. The specific user's **On-premises sync** property was not shown. | Partially validated |
+| T02 | User attribute update | AD DS Department was changed from `Engineering` to `HR`. The updated Department value was not captured in Entra ID. | Pending cloud-side validation |
+| T03 | New group provisioning | AD DS wizard showed a `finance` **Global Security** group configuration; a later Entra ID group list showed `finance` and 19 groups. The cloud source for this particular group was not shown. | Partially validated |
+| T04 | Group membership update | No before/after membership-change test was captured. | Pending |
+| T05 | Password Hash Synchronization | A password reset dialog was captured; the cloud sign-in flow progressed from password entry to Microsoft Authenticator registration. Final MFA completion and a signed-in session were not captured. | Partially validated |
+| T06 | Delta synchronization and connector operations | Delta Import and Delta Synchronization stages succeeded; Entra ID Export succeeded; AD DS Export ended as `completed-export-errors` with two `permission-issue` entries. | Mixed result |
+| T07 | UPN suffix handling | Paired AD/Entra screenshots showed the source `.local` UPN suffix and the cloud `.onmicrosoft.com` suffix for the corresponding lab user. | Passed for the captured example |
+| T08 | Synchronization scope | The configured OU/scope and an out-of-scope test have not been documented. | Pending |
+| T09 | AD-sourced group in cloud | The Entra ID user Groups view showed `GG-Engineering` as Security / Assigned with Source **Windows Server AD**. | Passed for this group |
 
-## Evidence already available
+## Detailed findings
 
-- The Entra Connect wizard showed the AD DS domain `ALPTECH.LOCAL`.
-- The Ready to configure page showed Password Hash Synchronization enabled.
-- The operator confirmed that users could sign in using their AD password.
-- The Entra ID screenshot showed 17 users in the captured view, with visible rows reporting **On-premises sync = Yes**.
-- The Entra ID group list showed 18 groups. This count alone does not prove that every group is synchronized from AD DS.
-- The PowerShell screenshot showed a Delta cycle command returning `Success`.
+### T01 — User provisioning
 
-See the [screenshot index](../Screenshots/README.md) for the corresponding image files.
+The AD DS wizard screenshot shows the new user creation summary in an Engineering OU. A later Microsoft 365 user list contains a corresponding user entry. This demonstrates that a similarly identified account appeared in the cloud list, but the list does not expose its synchronization source.
+
+**Next evidence:** Open the specific user in Microsoft Entra admin center and capture **On-premises sync = Yes** with personal identifiers redacted.
+
+### T02 — Department attribute update
+
+The AD DS PowerShell screenshot shows the Department value changing from `Engineering` to `HR`. The cloud-side Department value was not captured.
+
+**Next evidence:** Open the same synchronized user in Entra ID, inspect the Department property, and capture the resulting value. Do not mark the test Passed until it matches the intended source value.
+
+### T03 and T09 — Group provisioning and source
+
+The AD DS wizard showed a group named `finance` configured as **Global** and **Security**. A later Entra ID group list showed a `finance` group and a count of 19. However, the source column was not visible for `finance`.
+
+A separate Entra ID user Groups view showed `GG-Engineering` with Group type **Security**, Membership type **Assigned**, and Source **Windows Server AD**. This confirms that at least this displayed group is sourced from on-premises AD DS.
+
+**Next evidence:** Open `finance` in Entra ID and confirm its source/on-premises details.
+
+### T05 — Password Hash Synchronization
+
+The screenshots show a password reset dialog, a cloud password-entry page, and the next-stage Microsoft Authenticator registration prompt. The flow progressed beyond the password-entry page, but the images do not show completion of MFA enrollment or the final signed-in session.
+
+**Next evidence:** Complete the Authenticator registration privately in the lab, finish sign-in, and capture a sanitized confirmation page. Never publish the original QR code or recovery information.
+
+### T06 — Delta synchronization and export errors
+
+The Synchronization Service Manager history showed successful AD DS and Entra ID Delta Import and Delta Synchronization stages. The Entra ID connector Export showed success. The AD DS connector Export showed `completed-export-errors` and two error entries marked `permission-issue`.
+
+The error object identifiers, service-account value, and server endpoint are redacted. The exact error details have not yet been captured.
+
+**Next evidence:** Open each `permission-issue` entry, record its exact error code/message, and inspect whether the affected objects are related to the current test. Do not change connector permissions until the error details and required permissions have been identified.
+
+## Screenshot evidence
+
+The redacted image bundle is organized under [Screenshots/Testing](../Screenshots/Testing/README.md). The original Authenticator QR code is not included; only a version with the QR region fully covered is part of the evidence bundle.
 
 ## Test record template
 
-Copy this block for each real test execution:
+Use this template for future executions:
 
 ```text
 Test ID:
@@ -50,7 +81,7 @@ Preconditions:
 Steps performed:
 Expected result:
 Actual result:
-Status: Passed / Failed / Pending
+Status: Passed / Partially validated / Mixed result / Pending / Failed
 Evidence file:
 Notes:
 ```
@@ -58,11 +89,7 @@ Notes:
 ## Safe testing rules
 
 - Use dedicated, non-privileged test accounts.
-- Never record passwords, password hashes, access tokens, recovery codes, or live authentication secrets.
-- Sanitize UPNs, names, tenant details, object IDs, and internal hostnames before committing evidence.
+- Never record passwords, password hashes, access tokens, QR enrollment codes, or recovery codes.
+- Sanitize UPNs, names, tenant details, object IDs, service accounts, and internal hostnames before committing screenshots.
 - Do not use real employee accounts or production groups for destructive tests.
 - Disable or delete only disposable test objects, and record the source and expected cloud-side behavior before testing.
-
-## Completion criteria
-
-The test plan is complete when each applicable test has a dated result, supporting evidence, and a clear explanation of any deviations. Tests that cannot be run because the lab is unavailable remain **Pending**.

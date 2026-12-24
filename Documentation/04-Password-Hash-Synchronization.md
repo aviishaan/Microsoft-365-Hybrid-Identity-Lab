@@ -12,23 +12,31 @@ Password Hash Synchronization synchronizes password hash data from on-premises A
 
 PHS and the user's sign-in identifier are separate concerns. If the on-premises UPN suffix is non-routable or unverified, the cloud UPN may be changed to the tenant's default `.onmicrosoft.com` suffix. See [07 — UPN and Sign-in Considerations](07-UPN-and-Sign-in-Considerations.md).
 
-## Validation to capture
+## Password change test — current evidence
 
-For a stronger portfolio evidence trail, add a repeatable test record with:
+The latest lab screenshots show this sequence:
 
-- A dedicated non-privileged lab test account.
-- Confirmation that the account is in synchronization scope.
-- Confirmation that the synchronized identity appears in Microsoft Entra ID.
-- A successful cloud sign-in test for that test account.
-- The cloud sign-in identifier suffix used in the test.
-- The time and result of the test, with user identifiers masked.
+1. An AD DS **Reset Password** dialog was opened for the lab user.
+2. The corresponding cloud sign-in page showed the tenant UPN and a password entered (the identifier and password are redacted).
+3. The next captured page was the Microsoft Authenticator registration prompt.
 
-Do not include passwords, password hashes, authentication tokens, or sign-in session artifacts in the repository.
+This sequence supports that the cloud authentication flow advanced beyond the password-entry page and reached the MFA-registration stage. The screenshots do **not** show the Authenticator setup being completed or a final signed-in session. The reset dialog itself was captured before its confirmation action, so the exact reset confirmation is not independently visible.
 
-## Evidence classification
+Screenshots are indexed under [PHS test evidence](../Screenshots/Testing/README.md).
 
-- **Wizard setting:** directly visible in the screenshot.
-- **Successful password-based sign-in:** confirmed by the lab operator; a corresponding sign-in result screenshot and the exact sign-in identifier are not yet included.
+## Current assessment
+
+**Partially evidenced.** PHS is enabled and password-based sign-in has been operator-confirmed in the lab. The latest visual sequence is consistent with the new credential being accepted far enough to reach MFA registration, but final sign-in validation remains outstanding.
+
+## Validation to complete
+
+- Confirm the AD password reset operation was committed.
+- Use the exact cloud UPN shown on the synchronized Entra ID user.
+- Complete Authenticator enrollment using the live QR code only in the private lab session.
+- Finish sign-in and confirm the cloud application/home page is reached.
+- Record the result and time without capturing passwords, QR codes, tokens, or recovery codes.
+
+Never upload an original Authenticator enrollment QR code to GitHub. The public evidence image has its QR region fully covered.
 
 ## Microsoft reference
 

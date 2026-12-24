@@ -2,29 +2,44 @@
 
 ## User overview
 
-The captured Microsoft Entra admin center view shows **17 users found**. The visible user rows show **On-premises sync = Yes**.
+An earlier Microsoft Entra admin center view showed **17 users found**. The visible user rows showed **On-premises sync = Yes**.
 
-Screenshot: [Synchronized users overview](../Screenshots/Entra-ID/05-synchronized-users-overview.jpg).
+Screenshot: [Earlier synchronized-users overview](../Screenshots/Entra-ID/05-synchronized-users-overview.jpg).
 
-The screenshot is a point-in-time view. It does not establish that all 17 users were created by this lab, nor does it document the full user attribute mapping.
-
-A separate captured view shows one user with **On-premises sync = No**. This is retained as a cloud-user baseline example, not as evidence of a synchronized account.
+A separate captured view showed one user with **On-premises sync = No**. This is retained as a cloud-user baseline example, not as evidence of a synchronized account.
 
 Screenshot: [Cloud user baseline](../Screenshots/Entra-ID/04-cloud-user-baseline.jpg).
 
+## Additional user provisioning evidence
+
+A later AD DS screenshot shows a user creation summary in an Engineering OU with a source UPN ending in `.local`. A later Microsoft 365 user list shows a corresponding display-name entry and sign-in name using the tenant `.onmicrosoft.com` suffix.
+
+This is evidence that the user appears in the cloud directory, but the Microsoft 365 list screenshot does not show the **On-premises sync** source column for that specific user. Capture the user's Entra ID properties with the on-premises sync status to close this evidence gap.
+
+See [Testing evidence](../Screenshots/Testing/README.md).
+
 ## Group overview
 
-The captured Entra ID group list shows **18 groups found**.
+An earlier Entra ID group list showed **18 groups found**. A later view showed **19 groups found** and displayed a group named `finance`.
 
-Screenshot: [Groups overview](../Screenshots/Entra-ID/06-groups-overview.jpg).
+The AD DS group creation dialog showed `finance` configured as a **Global** **Security** group. The later Entra ID list shows a group with that name, but it does not display the source-of-authority for that particular group. Therefore, the new `finance` group's source is not yet confirmed.
 
-The list includes directory-related groups and a Microsoft 365 group. The screenshot does not show the source-of-authority or synchronization status for each group. Therefore, this project does not claim that all 18 groups are synchronized from AD DS.
+## Evidence of an AD-sourced group
+
+A user's Entra ID **Groups** view showed:
+
+- `GG-Engineering`
+- Group type: **Security**
+- Membership type: **Assigned**
+- Source: **Windows Server AD**
+
+This is direct evidence that the displayed group is sourced from on-premises Active Directory. It does not by itself prove that a new group-membership change was synchronized during this test.
 
 ## Additional evidence to capture
 
-- Open one synchronized test user and record the displayed source/on-premises attributes.
-- Open one group known to be synchronized from AD DS and record its source and membership.
+- Open the newly created `finance` group and verify its source/on-premises details.
+- Open a synchronized test user and record **On-premises sync = Yes**.
+- Demonstrate a controlled group-membership change and verify it in Entra ID.
 - Record group type and membership semantics (security vs Microsoft 365; assigned vs dynamic).
-- Demonstrate a controlled on-premises user or group change and verify the corresponding cloud result.
 
-Mask display names, UPNs, tenant labels, and object identifiers before committing screenshots.
+Mask display names, UPNs, tenant labels, object identifiers, and email addresses before committing screenshots.

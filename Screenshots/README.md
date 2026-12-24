@@ -1,15 +1,13 @@
 # Screenshot Evidence
 
-The seven redacted screenshots are stored directly in this repository under the folders listed below. All seven files have been uploaded and their paths have been checked against the documentation links.
+The original seven redacted implementation screenshots are stored in these folders:
 
-| File | Evidence represented |
+| Folder | Evidence |
 |---|---|
-| `Entra-Connect/01-connect-to-ad-ds.jpg` | AD DS credential step in Microsoft Entra Connect Sync (credentials redacted) |
-| `Entra-Connect/02-upn-suffix-check.jpg` | UPN suffix warning and continue option |
-| `Entra-Connect/03-ready-to-configure.jpg` | Ready-to-configure summary showing Password Hash Synchronization enabled |
-| `Entra-ID/04-cloud-user-baseline.jpg` | Cloud-only user baseline view |
-| `Entra-ID/05-synchronized-users-overview.jpg` | 17-user result count and on-premises sync column |
-| `Entra-ID/06-groups-overview.jpg` | 18-group result count and group type column |
-| `PowerShell/07-delta-sync-success.jpg` | ADSync module commands and Delta cycle result |
+| `Entra-Connect/` | AD DS connector setup, UPN suffix warning, and ready-to-configure summary |
+| `Entra-ID/` | Earlier user and group list observations |
+| `PowerShell/` | Delta synchronization command response |
 
-Personal account labels, email/UPN values, and object identifiers have been redacted from these published copies. The AD DS lab domain name is retained for technical context. Review screenshots again before any further public distribution.
+Additional screenshots from the latest test run are listed in [Testing Evidence](Testing/README.md).
+
+All public screenshots should be reviewed for personal names, UPNs, tenant labels, object IDs, service-account identifiers, internal endpoints, passwords, and enrollment secrets before upload.

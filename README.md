@@ -2,7 +2,7 @@
 
 A hands-on lab documenting the integration of on-premises Active Directory Domain Services (AD DS) with Microsoft Entra ID using Microsoft Entra Connect Sync.
 
-> **Project status:** Initial implementation evidence documented. This repository distinguishes screenshot-backed observations from operator-confirmed test results and outstanding evidence.
+> **Project status:** Core hybrid identity configuration is documented. Initial validation has produced useful evidence, including a confirmed UPN transformation, an AD-sourced group in Entra ID, and a synchronization run with both successful stages and permission-related export errors.
 
 ## Objectives
 
@@ -10,8 +10,8 @@ A hands-on lab documenting the integration of on-premises Active Directory Domai
 - Configure directory synchronization with Microsoft Entra Connect Sync.
 - Enable Password Hash Synchronization (PHS).
 - Synchronize directory identities to Microsoft Entra ID.
-- Validate synchronization and document operational PowerShell commands.
-- Explain UPN suffix and hybrid sign-in considerations.
+- Validate user, group, UPN, password, and attribute synchronization.
+- Document operational PowerShell commands and troubleshooting.
 
 ## Lab facts and evidence
 
@@ -19,10 +19,11 @@ A hands-on lab documenting the integration of on-premises Active Directory Domai
 |---|---|
 | AD DS domain shown in the wizard | `ALPTECH.LOCAL` |
 | Synchronization tool | Microsoft Entra Connect Sync |
-| Password Hash Synchronization | Enabled in the captured configuration; operator confirmed that users could sign in using their AD password |
-| Entra ID user list | 17 users shown in the captured view; visible rows showed **On-premises sync = Yes** |
-| Entra ID group list | 18 groups shown in the captured view |
-| Delta synchronization | `Start-ADSyncSyncCycle -PolicyType Delta` returned `Success` |
+| Password Hash Synchronization | Enabled in the captured configuration; operator confirmed password-based cloud sign-in worked in the lab |
+| Entra ID user list | 17 users shown in an earlier captured view; visible rows showed **On-premises sync = Yes** |
+| Entra ID group list | An earlier view showed 18 groups; a later view showed 19, with a `finance` group visible |
+| UPN transformation | A paired AD/Entra user example showed the source `.local` UPN suffix represented with the tenant `.onmicrosoft.com` suffix in the cloud |
+| Delta synchronization | Delta import and synchronization stages showed success; one AD DS connector export later showed two `permission-issue` errors |
 
 Counts are point-in-time observations from the submitted screenshots, not claims about the current tenant state.
 
@@ -53,31 +54,32 @@ This is a logical overview, not a network topology. Hostnames, IP addresses, pro
 - `Scripts/` — read-only PowerShell health check.
 - `Screenshots/` — redacted screenshots from the lab; see the [screenshot index](Screenshots/README.md).
 
-## Implementation summary
+## Validation summary
 
-1. The Entra Connect Sync wizard was supplied with an AD DS enterprise administrator credential.
-2. The AD DS UPN suffix shown was `alptech.local`. The wizard indicated that it was not added as a verified Microsoft Entra ID domain.
-3. The captured wizard continued without matching every UPN suffix to a verified domain. It displayed a warning about sign-in when the suffix does not match a verified domain.
-4. The Ready to configure page showed Password Hash Synchronization enabled and the initial synchronization option selected.
-5. The operator confirmed that PHS was enabled and that users could sign in using their AD password.
-6. A Delta synchronization command returned `Success`.
+| Test area | Current assessment |
+|---|---|
+| UPN handling | **Passed for the captured example:** AD used `.local`; Entra ID showed the tenant `.onmicrosoft.com` suffix |
+| Password Hash Synchronization | **Partially evidenced:** after password entry, the sign-in flow advanced to Authenticator registration; final MFA completion and signed-in session were not captured |
+| User provisioning | **Partially evidenced:** an AD user creation summary and a corresponding cloud user list entry were captured; explicit source status for that new user still needs confirmation |
+| Group synchronization | **Source confirmed for an existing group:** `GG-Engineering` showed **Windows Server AD** as its source; the newly configured `finance` group appeared in the cloud list but its source was not shown |
+| Attribute update | AD Department changed from `Engineering` to `HR`; the resulting Entra ID attribute value has not yet been captured |
+| Delta synchronization | **Mixed result:** import and sync stages succeeded; AD DS export reported two permission-related errors |
 
-See the [documentation index](Documentation/README.md) for implementation details, test plans, operational procedures, and troubleshooting.
+Detailed steps and statuses are recorded in [Test Plan and Results](Documentation/08-Test-Plan-and-Results.md).
 
 ## Security and privacy
 
-Screenshots committed here are intended to have personal account labels, email/UPN values, and object identifiers redacted. The lab domain name is retained as a lab identifier. Never commit passwords, tokens, recovery codes, production exports, or tenant secrets.
+Published screenshot evidence is sanitized. Personal names, UPNs, tenant labels, object IDs, service-account identifiers, and internal endpoints are masked where applicable. An Authenticator enrollment QR code is fully redacted because it contains sensitive enrollment material. Never commit passwords, tokens, recovery codes, unredacted QR codes, production exports, or tenant secrets.
 
 ## Evidence still to capture
 
-- AD Users and Computers showing the OU structure, with values anonymized.
-- Entra Connect Synchronization Service and connector status.
-- A sanitized synchronized user's source/on-premises details.
-- A sanitized synchronized group's source details. The current group-list screenshot shows the count, not the synchronization source of every group.
+- A synchronized test user's **On-premises sync = Yes** status in Entra ID.
+- Entra ID Department value after the AD change to `HR`.
+- Final successful sign-in after completing Authenticator registration.
+- Source/on-premises details for the newly created `finance` group.
+- Detailed error text for the two AD DS connector export `permission-issue` records.
 - Windows Server, Entra Connect Sync, and PowerShell versions.
 - The selected synchronization scope and detailed authentication configuration.
-- A sanitized sign-in test record.
-- A repeatable create/update/disable lifecycle test.
 
 ## Disclaimer
 

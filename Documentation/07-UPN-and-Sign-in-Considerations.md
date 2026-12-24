@@ -10,32 +10,39 @@ The Microsoft Entra Connect Sync sign-in configuration page showed:
 
 Screenshot: [UPN suffix check](../Screenshots/Entra-Connect/02-upn-suffix-check.jpg).
 
-The wizard warning states that users cannot sign in to Microsoft Entra ID with their on-premises sign-in name when the UPN suffix does not match a verified domain.
+## Paired UPN test evidence
 
-## What happens to a non-routable UPN
+The latest test screenshots show the same lab user's UPN in both directories:
 
-An internal AD DS suffix such as `.local` cannot be verified as a public Microsoft 365 domain. Microsoft documents that a UPN containing a non-routable suffix such as `.local` is synchronized to the tenant's default `.onmicrosoft.com` domain. For example, a source UPN such as `user@alptech.local` can be represented in Microsoft Entra ID with the tenant's `.onmicrosoft.com` suffix.
+- AD DS PowerShell result: the user UPN ended with `@alptech.local`.
+- Microsoft Entra ID user overview: the corresponding cloud UPN ended with `@tenant.onmicrosoft.com` (tenant and user portions have been replaced with generic values in the public screenshot).
 
-This means the cloud sign-in name can differ from the original on-premises UPN. It is not accurate to conclude that the user can never sign in: with Password Hash Synchronization, the password can still be used with the resulting cloud sign-in name. The exact sign-in identifier used in this lab has not yet been recorded.
+See [UPN test evidence](../Screenshots/Testing/README.md).
+
+**Assessment: Passed for the captured example.** The source UPN suffix was non-routable and the cloud UPN used the tenant's `.onmicrosoft.com` suffix.
+
+## Why this matters
+
+A UPN is the user sign-in name in the form `user@domain`. An internal AD DS suffix such as `.local` is not a public domain that can be verified in Microsoft Entra ID. Microsoft documents that a UPN containing a non-routable suffix such as `.local` is synchronized using the tenant's default `.onmicrosoft.com` domain.
+
+The cloud sign-in name can therefore differ from the original on-premises UPN. The exact transformed value should be verified on the cloud user rather than assumed.
 
 ## Recommended lab follow-up
 
 For a cleaner hybrid identity experience:
 
 1. Use a public domain that you own and can verify in the Microsoft Entra tenant.
-2. Add that domain as an alternate UPN suffix in Active Directory Domains and Trusts.
+2. Add that domain as an alternate UPN suffix in AD DS.
 3. Update lab users' UPNs to use the verified suffix.
 4. Run synchronization.
 5. Verify the synchronized UPN value in Microsoft Entra ID.
 6. Perform a controlled sign-in test with a non-privileged test account.
 
-Microsoft's guidance for a non-routable domain describes adding a verified UPN suffix and updating the user accounts. Do not use a domain you do not own or cannot verify.
+Do not use a domain you do not own or cannot verify.
 
 ## PHS and UPN are separate settings
 
 Password Hash Synchronization determines how password hash data is synchronized for cloud authentication. The UPN suffix determines the user's sign-in name. Enabling PHS does not verify a domain or preserve an unverified `.local` UPN as the cloud sign-in name.
-
-The lab operator confirmed that PHS was enabled and that users could sign in using their AD password. A future test record should identify the sanitized cloud sign-in suffix used (for example, the verified custom domain or the tenant's `.onmicrosoft.com` suffix).
 
 ## Microsoft references
 
