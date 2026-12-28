@@ -1,11 +1,13 @@
 # Password Hash Synchronization (PHS) Test Evidence
 
-Upload sanitized screenshots for the password-change and cloud sign-in test here.
+The sanitized password-change and cloud sign-in sequence is stored in this folder.
 
-| Expected filename | Evidence |
+| Screenshot | Evidence |
 |---|---|
-| `10-ad-password-reset-dialog.jpg` | AD DS password reset dialog. The password fields must be fully obscured; ideally capture the confirmation after the reset operation has completed without showing any password. |
-| `11-cloud-password-entry.jpg` | Cloud sign-in page showing that the test account reached the password stage. Mask the account identifier. |
-| `12-authenticator-enrollment-qr-redacted.jpg` | Authenticator registration page with the entire QR code and any secret/manual setup key fully covered. |
+| [10 — AD password reset dialog](10-ad-password-reset-dialog.jpg) | AD DS password reset dialog; password values are obscured |
+| [11 — Cloud password entry](11-cloud-password-entry.jpg) | Cloud sign-in page with the account identifier and password obscured |
+| [12 — Authenticator enrollment](12-authenticator-enrollment-qr-redacted.jpg) | Authenticator registration page with the entire QR region covered |
 
-**Security:** Never upload the original Authenticator QR code, setup key, recovery codes, passwords, or tokens. Only upload a permanently redacted copy.
+**Current assessment:** The captured flow reached Authenticator registration. The screenshots do not prove completion of MFA enrollment or a final signed-in session.
+
+**Security:** Never upload the original Authenticator QR code, setup key, recovery codes, passwords, or tokens.

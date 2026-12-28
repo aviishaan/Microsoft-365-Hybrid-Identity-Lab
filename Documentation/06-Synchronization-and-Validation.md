@@ -38,7 +38,9 @@ The later Synchronization Service Manager screenshot shows the following results
 
 The object distinguished names, service-account identifier, tenant connector label, and server endpoint have been redacted in the public screenshot. The exact permission error details are not visible in the capture.
 
-Screenshot: [Connector operations with export errors](../Screenshots/Testing/README.md).
+Screenshot: [Connector operations with export errors](../Screenshots/Testing/Delta-Sync/19-connector-operations-export-errors.jpg).
+
+[AD-side Department change evidence](../Screenshots/Testing/Delta-Sync/18-ad-department-change.jpg).
 
 ## Attribute update test
 

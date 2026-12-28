@@ -1,10 +1,12 @@
 # User Provisioning Test Evidence
 
-Upload sanitized screenshots for creating an on-premises user and verifying its presence in Microsoft 365 / Microsoft Entra ID.
+The sanitized AD DS user creation and cloud user-list screenshots are stored in this folder.
 
-| Expected filename | Evidence |
+| Screenshot | Evidence |
 |---|---|
-| `13-ad-user-creation-summary.jpg` | AD DS user creation summary. Mask the real display name and UPN if they identify a real person. |
-| `14-cloud-user-list.jpg` | Microsoft 365 or Entra ID user list showing the corresponding cloud account. Mask all names, email addresses, UPNs, tenant labels, and identifiers not required to understand the test. |
+| [13 — AD user creation summary](13-ad-user-creation-summary.jpg) | AD DS user creation summary in the lab OU |
+| [14 — Cloud user list](14-cloud-user-list.jpg) | Microsoft 365 user list showing a corresponding cloud user entry |
 
-The cloud list alone may not prove source-of-authority. Where possible, add a separate sanitized Entra ID user-properties screenshot showing **On-premises sync = Yes**.
+**Current assessment:** The account appears in the cloud list, but the screenshot does not show the source flag for that exact user.
+
+**Next evidence:** Capture the user's Entra ID properties with **On-premises sync = Yes**, with all user and tenant identifiers redacted.

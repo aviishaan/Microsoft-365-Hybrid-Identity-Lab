@@ -19,7 +19,7 @@ A hands-on lab documenting the integration of on-premises Active Directory Domai
 |---|---|
 | AD DS domain shown in the wizard | `ALPTECH.LOCAL` |
 | Synchronization tool | Microsoft Entra Connect Sync |
-| Password Hash Synchronization | Enabled in the captured configuration; operator confirmed password-based cloud sign-in worked in the lab |
+| Password Hash Synchronization | Enabled in the captured configuration. The operator previously reported successful password-based sign-in; the latest documented reset/sign-in sequence reached Authenticator enrollment, while final MFA completion remains uncaptured |
 | Entra ID user list | 17 users shown in an earlier captured view; visible rows showed **On-premises sync = Yes** |
 | Entra ID group list | An earlier view showed 18 groups; a later view showed 19, with a `finance` group visible |
 | UPN transformation | A paired AD/Entra user example showed the source `.local` UPN suffix represented with the tenant `.onmicrosoft.com` suffix in the cloud |

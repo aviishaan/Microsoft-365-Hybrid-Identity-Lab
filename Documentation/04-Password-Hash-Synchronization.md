@@ -22,7 +22,7 @@ The latest lab screenshots show this sequence:
 
 This sequence supports that the cloud authentication flow advanced beyond the password-entry page and reached the MFA-registration stage. The screenshots do **not** show the Authenticator setup being completed or a final signed-in session. The reset dialog itself was captured before its confirmation action, so the exact reset confirmation is not independently visible.
 
-Screenshots are indexed under [PHS test evidence](../Screenshots/Testing/README.md).
+Screenshots are indexed under [PHS test evidence](../Screenshots/Testing/PHS/README.md).
 
 ## Current assessment
 

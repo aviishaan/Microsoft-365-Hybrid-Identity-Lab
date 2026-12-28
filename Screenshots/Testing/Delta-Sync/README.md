@@ -1,12 +1,12 @@
 # Delta Synchronization Test Evidence
 
-Upload sanitized screenshots for the source attribute change and the connector run history here.
+The sanitized AD-side attribute change and connector run-history screenshots are stored in this folder.
 
-| Expected filename | Evidence |
+| Screenshot | Evidence |
 |---|---|
-| `18-ad-department-change.jpg` | AD DS PowerShell output showing the test user's Department changing from `Engineering` to `HR`. Mask the user's name. |
-| `19-connector-operations-export-errors.jpg` | Synchronization Service Manager Operations view. Mask connector/service account identifiers, distinguished names, server endpoints, and other internal identifiers while keeping operation names, statuses, and error categories readable. |
+| [18 — AD Department change](18-ad-department-change.jpg) | AD DS PowerShell output showing Department changing from `Engineering` to `HR` |
+| [19 — Connector operations and export errors](19-connector-operations-export-errors.jpg) | Synchronization Service Manager history with successful Delta Import / Delta Synchronization stages and two AD DS export `permission-issue` entries |
 
-The recorded run showed successful Delta Import and Delta Synchronization stages, but the AD DS Export ended with `completed-export-errors` and two `permission-issue` entries. Do not remove or conceal the error status; it is important troubleshooting evidence.
+**Current assessment:** The run produced a mixed result. Do not describe it as a clean end-to-end synchronization.
 
-Additional evidence still needed: a sanitized Entra ID user-properties view confirming that the Department value became `HR`.
+**Next evidence:** Inspect each `permission-issue` detail and capture the Entra ID Department value after the AD-side change. Keep object names, service-account identifiers, distinguished names, and internal endpoints redacted.
